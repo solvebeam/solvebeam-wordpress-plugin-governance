@@ -218,24 +218,24 @@
             "source": {
                 "type": "git",
                 "url": "https://github.com/solvebeam/solvebeam-wordpress-plugin-boilerplate.git",
-                "reference": "c28a7902225d44d9ba3e0620d46a0adc68839589"
+                "reference": "4250746cc3eaa1a957726cf2aba735c69a2b5539"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://api.github.com/repos/solvebeam/solvebeam-wordpress-plugin-boilerplate/zipball/c28a7902225d44d9ba3e0620d46a0adc68839589",
-                "reference": "c28a7902225d44d9ba3e0620d46a0adc68839589",
+                "url": "https://api.github.com/repos/solvebeam/solvebeam-wordpress-plugin-boilerplate/zipball/4250746cc3eaa1a957726cf2aba735c69a2b5539",
+                "reference": "4250746cc3eaa1a957726cf2aba735c69a2b5539",
                 "shasum": ""
             },
             "require": {
                 "automattic/jetpack-autoloader": "^6.0",
-                "composer/installers": "^2.3",
+                "composer/installers": "^2.4",
                 "php": "^8.4"
             },
             "require-dev": {
                 "phpstan/extension-installer": "^1.4",
-                "phpstan/phpstan": "^2.3",
-                "rector/rector": "^2.8",
-                "roots/wordpress-no-content": "^7.1",
+                "phpstan/phpstan": "^2.4",
+                "rector/rector": "^2.9",
+                "roots/wordpress-no-content": "^7.2",
                 "solvebeam/wp-coding-standards": "^2.0.1",
                 "szepeviktor/phpstan-wordpress": "^2.0",
                 "wp-cli/dist-archive-command": "*",
@@ -292,8 +292,8 @@
                     "type": "github"
                 }
             ],
-            "time": "2026-12-29T13:13:03+00:00",
-            "published-time": "2026-12-29T13:13:07+00:00"
+            "time": "2026-12-29T13:35:45+00:00",
+            "published-time": "2026-12-29T13:36:17+00:00"
         }
     ],
     "packages-dev": [],

@@ -26,10 +26,10 @@ final class Plugin {
 	/**
 	 * Return instance of this class.
 	 *
-	 * @param string|null $plugin_file The plugin file.
+	 * @param string $plugin_file The plugin file.
 	 * @return self A single instance of this class.
 	 */
-	public static function instance( $plugin_file = null ) {
+	public static function instance( string $plugin_file ) {
 		if ( null === self::$instance ) {
 			self::$instance = new self( $plugin_file );
 		}
@@ -46,7 +46,7 @@ final class Plugin {
 		/**
 		 * Plugin file.
 		 */
-		private string $plugin_file
+		private readonly string $plugin_file
 	) {
 		\add_action( 'plugins_loaded', $this->plugins_loaded( ... ) );
 	}
@@ -63,10 +63,10 @@ final class Plugin {
 	/**
 	 * Add plugin action links.
 	 *
-	 * @param array $links The existing links.
-	 * @return array The modified links.
+	 * @param array<string> $links The existing links.
+	 * @return array<string> The modified links.
 	 */
-	public function add_plugin_action_links( $links ) {
+	public function add_plugin_action_links( array $links ): array {
 		$settings_link = \sprintf(
 			'<a href="%s">%s</a>',
 			\esc_url( '#' ),

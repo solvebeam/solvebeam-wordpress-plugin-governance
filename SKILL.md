@@ -20,7 +20,7 @@ The `assets/solvebeam-boilerplate/` directory is the **canonical reference imple
 
 ## Core Principles
 
-* **PHP 8.2+** — every PHP file starts with `declare(strict_types=1);`
+* **PHP 8.4+** — every PHP file starts with `declare(strict_types=1);`
 * **Flat PSR-4** — autoload into `psr-4/`, no sub-namespaces (see rationale below)
 * **Minimal visibility** — classes `final`, properties `private readonly`, methods `private` unless they must be public
 * **First-class callable hooks** — always `$this->method(...)`, never `[ $this, 'method' ]`

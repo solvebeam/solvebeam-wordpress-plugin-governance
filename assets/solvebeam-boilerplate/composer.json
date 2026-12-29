@@ -38,13 +38,13 @@
 	"require": {
 		"php": "^8.4",
 		"automattic/jetpack-autoloader": "^6.0",
-		"composer/installers": "^2.3"
+		"composer/installers": "^2.4"
 	},
 	"require-dev": {
 		"phpstan/extension-installer": "^1.4",
-		"phpstan/phpstan": "^2.3",
-		"rector/rector": "^2.8",
-		"roots/wordpress-no-content": "^7.1",
+		"phpstan/phpstan": "^2.4",
+		"rector/rector": "^2.9",
+		"roots/wordpress-no-content": "^7.2",
 		"solvebeam/wp-coding-standards": "^2.0.1",
 		"szepeviktor/phpstan-wordpress": "^2.0",
 		"wp-cli/dist-archive-command": "*",

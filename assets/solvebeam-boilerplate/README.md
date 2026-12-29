@@ -4,8 +4,8 @@ A modern WordPress plugin boilerplate by SolveBeam, providing a structured found
 
 ## Requirements
 
-- PHP 8.2+
-- WordPress 6.7+
+- PHP 8.4+
+- WordPress 7.0+
 - Composer
 - Node.js / npm
 
@@ -47,12 +47,36 @@ The build uses a **two-stage rsync** process:
 
 The final distributable ZIP is created from `build/stage-2/`.
 
+### Translations
+
+Use the existing i18n scripts to keep translation files in sync:
+
+```sh
+composer run make-pot
+```
+
+After updating the POT/PO files, AI can be useful for filling untranslated strings in a locale file, for example:
+
+```text
+Can you translate the untranslated texts in languages/solvebeam-boilerplate-nl_NL.po?
+```
+
 ### Linting & analysis
 
 ```sh
 composer run phpcs
 composer run rector
 ```
+
+Optional development tools that may be useful, but are not included by default in this boilerplate for now:
+
+#### Psalm
+
+[Psalm](https://github.com/vimeo/psalm/) can be used for static analysis. See the [Psalm documentation](https://psalm.dev/) for setup and usage.
+
+#### Slevomat Coding Standard
+
+[Slevomat Coding Standard](https://github.com/slevomat/coding-standard) can be used for additional PHPCS sniffs.
 
 ## Architecture & Conventions
 
@@ -81,16 +105,25 @@ All classes live directly under a single namespace (e.g. `SolveBeam\WordPressPlu
 
 `psr-4/Plugin.php` must be `final`, use a private constructor, and expose a single `public static function instance(): self` entry point. Hooks are registered internally from the constructor.
 
+### Fully qualified function calls
+
+Always call WordPress and built-in PHP functions with a fully qualified name (FQN), using a leading backslash. In namespaced code, this avoids namespace resolution and makes it clear that the global function is being called.
+
+```php
+\add_action( 'init', $this->init( ... ) );
+\sprintf( 'Plugin: %s', $name );
+```
+
 ### First-class callable syntax for hooks
 
 Always use PHP 8.1+ first-class callable syntax for hook callbacks:
 
 ```php
 // ✅ Correct
-add_action( 'init', $this->init( ... ) );
+\add_action( 'init', $this->init( ... ) );
 
 // ❌ Never use array syntax
-add_action( 'init', [ $this, 'init' ] );
+\add_action( 'init', [ $this, 'init' ] );
 ```
 
 ### Comments
@@ -110,6 +143,7 @@ solvebeam-boilerplate/
 ├── package.json
 ├── .wp-env.json
 ├── .editorconfig
+├── .gitattributes
 ├── .distignore
 ├── README.md
 ├── CHANGELOG.md

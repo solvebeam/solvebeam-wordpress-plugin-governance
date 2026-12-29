@@ -7,7 +7,11 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
-- 
+### Changed
+
+- Switched from the Pronamic to the [SolveBeam WordPress Coding Standards](https://github.com/solvebeam/wp-coding-standards).
+- Increased minimum PHP version to `8.4`.
+- Increased minimum WordPress version to `7.0`.
 
 ## [1.0.0] - 2026-03-19
 

@@ -20,7 +20,8 @@ The `assets/solvebeam-boilerplate/` directory is the **canonical reference imple
 
 ## Core Principles
 
-* **PHP 8.4+** — every PHP file starts with `declare(strict_types=1);`
+* **Strict types** — every PHP file starts with `declare(strict_types=1);`
+* **Minimum versions** — new plugins require PHP 8.4+ and WordPress 7.0+, existing plugins keep their own (see below)
 * **Flat PSR-4** — autoload into `psr-4/`, no sub-namespaces (see rationale below)
 * **Minimal visibility** — classes `final`, properties `private readonly`, methods `private` unless they must be public
 * **First-class callable hooks** — always `$this->method(...)`, never `[ $this, 'method' ]`
@@ -34,6 +35,17 @@ The `assets/solvebeam-boilerplate/` directory is the **canonical reference imple
 ## Why `psr-4/` Instead of `src/`?
 
 WordPress plugins contain PHP, JavaScript, CSS, and other assets. Using `src/` for only PHP creates ambiguity. The `psr-4/` directory makes the PSR-4 autoload root explicit and prevents mixing PHP and non-PHP sources.
+
+## Minimum Versions
+
+The minimum PHP and WordPress versions of the boilerplate only apply to **new** plugins (`scaffold`).
+
+Existing plugins keep their own minimum versions. In `audit`, `config`, and `refactor`:
+
+* Do not report lower minimum versions as a violation, and do not raise them unless the user asks for it.
+* Do not copy the versions from the boilerplate. This applies to the plugin header, `readme.txt`, `README.md`, `composer.json` (`require.php` and `config.platform.php`), and `.wp-env.json`.
+* Set `testVersion` and `minimum_wp_version` in `phpcs.xml.dist` to the minimum versions of the plugin itself. The `SolveBeamWP` standard does not set them, and `testVersion` is required.
+* Only use PHP and WordPress features that are available in the minimum versions of the plugin.
 
 ## Modes
 
